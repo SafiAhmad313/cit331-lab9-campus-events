@@ -34,6 +34,11 @@ const statusEl = document.querySelector("#status");
 const catEl = document.querySelector("#cat");
  
 async function load() {
+  if (window.location.protocol === "file:") {
+    statusEl.textContent = "PHP needs Apache to run. Start Apache in XAMPP, then open http://localhost/cit331-lab9-campus-events/live.html.";
+    listEl.textContent = "";
+    return;
+  }
   statusEl.textContent = "Loading...";
   listEl.textContent = "";
   try {
